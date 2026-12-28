@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CodeViva
 
-## Getting Started
+Get quizzed on your own code. Paste a public GitHub repo, pick a file, answer five questions about its real functions, and see which topics to revise.
 
-First, run the development server:
+Works with JavaScript, TypeScript and Python.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Run it
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+    npm install
+    npm run dev
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Open http://localhost:3000. The database is PGlite (PostgreSQL running inside the app), saved in `.data/`, so there is nothing else to install.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Turn on AI marking (optional)
 
-## Learn More
+Without a key, CodeViva writes questions from the structure of the code and you mark yourself against a model answer. With a Gemini key, Gemini writes the questions and marks your answers. If Gemini fails, the app falls back to the first way.
 
-To learn more about Next.js, take a look at the following resources:
+1. Copy `.env.example` to `.env.local`.
+2. Get a key from https://aistudio.google.com/apikey and paste it after `GEMINI_API_KEY=`.
+3. Restart the app.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The functions being asked about, and your answers, are then sent to Google.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Commands
 
-## Deploy on Vercel
+| Command | What it does |
+|---|---|
+| `npm test` | Runs the tests |
+| `npm run typecheck` | Checks the types |
+| `npm run lint` | Checks for common mistakes |
+| `npm run build` then `npm start` | Runs the finished version |
+| `npm run db:generate` | Makes a migration after you edit `src/db/schema.ts` |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Before putting it online
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This version is for one person on one computer. A public version needs login (everyone would share the same quizzes now), a hosted PostgreSQL, and a limit on how often each person can use Gemini.
+
+To learn how it works, read [docs/HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md).
